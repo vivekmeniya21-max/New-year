@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestu Varas Wishes 💫</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffcc70, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 0.8s ease forwards;
+  }
+  .active {
+    display: flex;
+  }
+  h2, h3 {
+    color: #4b1a00;
+  }
+  input, button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  input {
+    text-align: center;
+    border: 2px solid #ff9a9e;
+  }
+  button {
+    background-color: #ff9a9e;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #ff758c;
+    transform: scale(1.05);
+  }
+  .options button {
+    display: block;
+    width: 180px;
+    margin: 8px auto;
+  }
+  .shayari {
+    font-size: 20px;
+    color: #3b0a00;
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: gold;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle 2s infinite ease-in-out;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  @keyframes sparkle {
+    0% {opacity: 0; transform: scale(0);}
+    50% {opacity: 1; transform: scale(1.3);}
+    100% {opacity: 0; transform: scale(0);}
+  }
+  .typing {
+    border-right: 3px solid #4b1a00;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .gift-box {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .gift-box:hover {
+    transform: scale(1.2) rotate(10deg);
+  }
+  .by {
+    margin-top: 25px;
+    font-weight: bold;
+    color: #7a1f00;
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1: Name -->
+<div id="page1" class="page active">
+  <h2>Hey 👋 What's your name?</h2>
+  <input type="text" id="nameInput" placeholder="Write here 😇">
+  <button id="startBtn">Start ✨</button>
+</div>
+
+<!-- Page 2: Year Review -->
+<div id="page2" class="page">
+  <h2>How was your year?</h2>
+  <div class="options">
+    <button class="yearBtn">Very Good 😍</button>
+    <button class="yearBtn">Average 🙂</button>
+    <button class="yearBtn">Bad 😔</button>
+  </div>
+</div>
+
+<!-- Page 3: Shayari Wish -->
+<div id="page3" class="page">
+  <h3 id="wishHeading" class="typing"></h3>
+  <p class="shayari" id="shayariText"></p>
+  <button id="nextGiftBtn">Next 🎁</button>
+  <p class="by">— By Vivek 💫</p>
+</div>
+
+<!-- Page 4: Gift Box -->
+<div id="page4" class="page">
+  <h2>Click the gift 🎁 for a surprise!</h2>
+  <div class="gift-box" id="giftBox">🎁</div>
+  <p id="giftMessage" style="font-size:18px; color:#4b1a00; display:none; margin-top:15px;"></p>
+</div>
+
+<!-- Page 5: Final Message -->
+<div id="page5" class="page">
+  <h2 id="finalMsg"></h2>
+  <p class="shayari">
+    May your days be as bright as diyas,  
+    your life as sweet as mithai,  
+    and your heart as pure as light 💛✨  
+  </p>
+  <p class="by">— By Vivek 💫</p>
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const startBtn = document.getElementById("startBtn");
+const nameInput = document.getElementById("nameInput");
+const yearBtns = document.querySelectorAll(".yearBtn");
+const wishHeading = document.getElementById("wishHeading");
+const shayariText = document.getElementById("shayariText");
+const nextGiftBtn = document.getElementById("nextGiftBtn");
+const giftBox = document.getElementById("giftBox");
+const giftMessage = document.getElementById("giftMessage");
+const finalMsg = document.getElementById("finalMsg");
+
+startBtn.addEventListener("click", () => {
+  const name = nameInput.value.trim();
+  if (!name) {
+    alert("Please enter your name 😊");
+    return;
+  }
+  localStorage.setItem("username", name);
+  showPage(2);
+});
+
+yearBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    showPage(3);
+    const name = localStorage.getItem("username") || "Friend";
+    const text = `🎉 Bestu Varas Mubarak, ${name}! 🎊`;
+    typeText(wishHeading, text, () => {
+      shayariText.innerHTML = `
+        Roshni thi kal se zyada aaj teri raahon mein,<br>
+        Khushbu ho har pal tere saathon mein,<br>
+        Dua hai meri ye naye varas mein,<br>
+        Khushiyan hi khushiyan ho tere jahaan mein 💛✨
+      `;
+      createSparkles();
+    });
+  });
+});
+
+nextGiftBtn.addEventListener("click", () => {
+  showPage(4);
+});
+
+giftBox.addEventListener("click", () => {
+  giftMessage.style.display = "block";
+  giftMessage.innerHTML = `
+    May this varas bring everything you deserve —<br>
+    happiness, love, and endless smiles 💐💛
+  `;
+  setTimeout(() => {
+    showPage(5);
+    const name = localStorage.getItem("username") || "Friend";
+    finalMsg.textContent = `Once again, Bestu Varas Mubarak ${name}! 🪔✨`;
+    createSparkles();
+  }, 2500);
+});
+
+function showPage(num) {
+  pages.forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + num).classList.add("active");
+}
+
+function createSparkles() {
+  for (let i = 0; i < 25; i++) {
+    const sp = document.createElement("div");
+    sp.classList.add("sparkle");
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.top = Math.random() * 100 + "vh";
+    sp.style.animationDelay = Math.random() * 2 + "s";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 3000);
+  }
+}
+
+function typeText(element, text, callback) {
+  element.textContent = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    element.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      element.classList.remove("typing");
+      if (callback) callback();
+    }
+  }, 80);
+}
+</script>
+
+</body>
+</html>
